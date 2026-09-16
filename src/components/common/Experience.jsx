@@ -24,7 +24,7 @@ const experiences = [
       "AWS",
       "GitHub Actions",
     ],
-    duration: "Jan 2025 – Aug 2026",
+    duration: "Jan 2025 – Sept 2025",
   },
   {
     title: "Backend Developer",
