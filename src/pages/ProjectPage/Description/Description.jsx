@@ -9,6 +9,12 @@ Description.propTypes = {
   title: PropTypes.string.isRequired,
   description: PropTypes.arrayOf(PropTypes.string).isRequired,
   code: PropTypes.string,
+  codeLinks: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      url: PropTypes.string.isRequired,
+    }),
+  ),
   demo: PropTypes.string,
   tags: PropTypes.arrayOf(PropTypes.string),
   color: PropTypes.string,
@@ -23,6 +29,7 @@ export default function Description(props) {
     title,
     description,
     code,
+    codeLinks,
     demo,
     tags,
     color,
@@ -31,6 +38,8 @@ export default function Description(props) {
     onScrollToProject,
     className,
   } = props;
+  // Use codeLinks when a project has several repos, otherwise the single code URL
+  const links = codeLinks ?? (code ? [{ label: "Code", url: code }] : []);
   return (
     <div
       id={id}
@@ -44,18 +53,7 @@ export default function Description(props) {
       }}
     >
       {/* TODO add case for project with spacing */}
-      <h3 className={`${styles.title}`}>
-        {/* 
-        {title === "something with spaces"
-          ? title.split(" ").map((word, index) => (
-              <span key={word}>
-                {index !== 0 ? " " : ""}
-                {word}
-              </span>
-            ))
-          : \ */}
-        {title}
-      </h3>
+      <h3 className={`${styles.title}`}>{title}</h3>
       <div className={styles.tags}>
         {tags.map((tool) => (
           <Tag key={tool}>{tool}</Tag>
@@ -73,28 +71,31 @@ export default function Description(props) {
         <p className={styles.description}>{description}</p>
       )}
       <div className={styles.links}>
-        {code && (
+        {links.map((link) => (
           <a
+            key={link.url}
             className={`${styles.button} ${styles.anchor}`}
             style={{ "--color": `rgb(${color})` }}
-            href={code}
+            href={link.url}
             target="_blank"
             rel="noreferrer"
           >
             <SvgCode className={styles["anchor_icon"]} />
-            <span>Code</span>
+            <span>{link.label}</span>
+          </a>
+        ))}
+        {demo && (
+          <a
+            className={`${styles.button} ${styles.anchor}`}
+            style={{ "--color": `rgb(${color})` }}
+            href={demo}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <SvgWeb className={styles["anchor_icon"]} />
+            <span>Live Site</span>
           </a>
         )}
-        <a
-          className={`${styles.button} ${styles.anchor}`}
-          style={{ "--color": `rgb(${color})` }}
-          href={demo}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <SvgWeb className={styles["anchor_icon"]} />
-          <span>Live Site</span>
-        </a>
       </div>
     </div>
   );

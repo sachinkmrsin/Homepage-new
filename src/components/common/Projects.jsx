@@ -2,53 +2,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, MoveRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import butterfingers from "../../assets/images/projects/butterfingers.png";
-import spolyn from "../../assets/images/projects/spolyn.png";
-import pickup from "../../assets/images/projects/pickup.png";
-import higiniXcare from "../../assets/images/projects/higinixcare.png";
-import manipalHospitals from "../../assets/images/projects/manipal.png";
-const data = [
-  {
-    id: 1,
-    alt: "Spolyn",
-    src: spolyn,
-    description:
-      "Sports facility management platform with integrated online consulting services for athletes and coaches.",
-    link: "https://play.google.com/store/apps/details?id=com.spolyn&hl=en",
-  },
-  {
-    id: 2,
-    alt: "PickUp",
-    src: pickup,
-    description:
-      "On-demand goods delivery application serving the Delhi-NCR region with real-time tracking.",
-    link: "https://play.google.com/store/apps/details?id=com.durgatransport&hl=en",
-  },
-  {
-    id: 3,
-    alt: "HiGiniXCare",
-    src: higiniXcare,
-    description:
-      "Full-stack e-commerce platform with custom CMS for pest control and hygiene services.",
-    link: "https://higinixcare.in/",
-  },
-  {
-    id: 4,
-    alt: "Manipal Hospitals",
-    src: manipalHospitals,
-    description:
-      "Healthcare content management system for a multi-location hospital chain across India.",
-    link: "https://medi4tour.com/",
-  },
-  {
-    id: 5,
-    alt: "ButterFingers",
-    src: butterfingers,
-    description:
-      "Modern typing practice application with real-time WPM tracking, inspired by MonkeyType.",
-    link: "https://butterfingers.vercel.app/",
-  },
-];
+import projectsData from "../../lib/Projects";
+
+const featuredProjects = projectsData.filter((project) => project.featured);
+
 export default function Projects() {
   const [activeImage, setActiveImage] = useState(null);
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
@@ -117,7 +74,7 @@ export default function Projects() {
           className="space-y-8 w-full h-full relative"
           onMouseLeave={handleMouseLeave}
         >
-          {data.map((project, index) => (
+          {featuredProjects.map((project, index) => (
             <motion.div
               key={project.id}
               className="cursor-pointer flex flex-col md:flex-row items-start justify-between gap-4 group"
@@ -129,22 +86,23 @@ export default function Projects() {
             >
               <div className="space-y-2 min-w-80">
                 <span className="text-sm text-gray-500">0{index + 1}</span>
-                <h3 className="text-sm font-medium">{project.alt}</h3>
+                <h3 className="text-sm font-medium">{project.title}</h3>
               </div>
               <div className="flex items-center justify-between w-full border-b pb-4 group-hover:border-purple-500 transition-colors duration-300">
                 <h2 className="text-sm md:text-xl lg:text-2xl font-light group-hover:text-purple-400 transition-colors duration-300 w-[500px]">
-                  {project.description}
+                  {project.summary}
                 </h2>
-                <Link
-                  to={`${project.link}`}
-                  target="_black"
+                <a
+                  href={project.demo || project.code || project.codeLinks?.[0]?.url}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center text-purple-500 dark:text-purple-400 hover:text-purple-400 transition-colors duration-300"
-                  whileHover={{ x: 5 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
                 >
-                  <span className="hover:underline">View Project</span>
+                  <span className="hover:underline">
+                    {project.demo ? "View Project" : "View Code"}
+                  </span>
                   <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
+                </a>
               </div>
             </motion.div>
           ))}
@@ -154,8 +112,8 @@ export default function Projects() {
         {activeImage && (
           <motion.img
             key={activeImage.id}
-            src={activeImage.src}
-            alt={activeImage.alt}
+            src={activeImage.image}
+            alt={activeImage.title}
             className="fixed border-4 border-purple-200 objet-cover pointer-events-none z-10 w-96 rounded-lg shadow-lg"
             style={{
               left: `${cursorPosition.x}px`,

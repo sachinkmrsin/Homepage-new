@@ -44,6 +44,7 @@ export default function ProjectPage() {
                   description={project.description}
                   tags={project.tags}
                   code={project.code}
+                  codeLinks={project.codeLinks}
                   demo={project.demo}
                   color={project.color}
                   isActive={index === activeProject}

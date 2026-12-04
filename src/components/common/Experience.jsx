@@ -4,6 +4,16 @@ import nodeIcon from "../../assets/images/node.svg";
 import { motion } from "framer-motion";
 const experiences = [
   {
+    title: "Open Source Contributor",
+    company: "TeamShiksha (openlogo)",
+    location: "Open Source",
+    description:
+      "Built API usage tracking, a contributor rewards system with leaderboard, and admin tools for API subscriptions and rewards on openlogo, an open-source logo API. Shipped 14 merged pull requests.",
+    icon: nodeIcon,
+    technologies: ["Node.js", "Express.js", "React.js", "MongoDB", "REST APIs", "GitHub Actions"],
+    duration: "Dec 2025 – Jul 2026",
+  },
+  {
     title: "FullStack Developer",
     company: "IqSetters LLP",
     location: "Noida, India",
@@ -118,7 +128,7 @@ export default function Experience() {
                 </div>
               </div>
               {/* Divider */}
-              {index !== experience.length - 1 && (
+              {index !== experiences.length - 1 && (
                 <div className="w-full h-px bg-gray-300 my-8" />
               )}
             </motion.div>

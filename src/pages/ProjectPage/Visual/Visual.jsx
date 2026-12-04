@@ -52,7 +52,13 @@ export default function Visual(props) {
         />
         {activeProject !== null && <div className={styles.overlay} />}
         <a
-          href={activeProject !== null ? projectData[activeProject].demo : ""}
+          href={
+            activeProject !== null
+              ? projectData[activeProject].demo ||
+                projectData[activeProject].code ||
+                projectData[activeProject].codeLinks?.[0]?.url
+              : undefined
+          }
           target="_blank"
           rel="noreferrer"
           tabIndex={-1}

@@ -9,10 +9,109 @@ import mustdoit from "../assets/images/projects/mustdoit.png";
 import pickup from "../assets/images/projects/pickup.png";
 import higinix from "../assets/images/projects/higinixcare.png";
 import manipal from "../assets/images/projects/manipal.png";
+import openlogo from "../assets/images/projects/openlogo.png";
+import gymOps from "../assets/images/projects/gymops.png";
+import quikly from "../assets/images/projects/quikly.png";
+import soulforge from "../assets/images/projects/soulforge.png";
 const projectsData = [
+  {
+    id: "openlogo",
+    title: "openlogo",
+    summary:
+      "Open-source logo API. Built API usage tracking, a contributor rewards system, and admin tools.",
+    featured: true,
+    image: openlogo,
+    video: "",
+    description: [
+      "Built API usage tracking: each logo request made with an API key is logged, and users see weekly and monthly usage.",
+      "Designed a rewards system that awards points to contributors for each logo they upload, with configurable milestones.",
+      "Built a leaderboard showing the top 10 uploaders and the viewer's own rank.",
+      "Added admin tools to manage API subscriptions, change plans with an audit log, and view user points and transactions with search.",
+      "Automated reward processing with a GitHub Actions workflow.",
+      "Shipped 14 merged pull requests, with backend and frontend tests.",
+    ],
+    tags: ["React", "Node.js", "Express", "MongoDB", "REST API", "GitHub Actions"],
+    demo: "https://www.openlogo.fyi",
+    code: "https://github.com/TeamShiksha/openlogo",
+    color: "16, 185, 129",
+    colorLight: "rgba(16, 185, 129, .125)",
+  },
+  {
+    id: "quikly",
+    title: "Quikly",
+    summary:
+      "URL shortener with Redis caching, per-IP rate limiting, and click analytics. Built on Bun and Hono.",
+    featured: true,
+    image: quikly,
+    video: "",
+    description: [
+      "Generates 7-character Base62 short codes from UUIDv7, with optional custom codes and expiry times.",
+      "Creates up to 100 URLs in a single bulk request.",
+      "Caches redirects in Redis for 24 hours, and tracks click counts and last-accessed time for each link.",
+      "Per-IP token-bucket rate limiting backed by Redis, with standard rate-limit headers. It fails open, so a Redis outage does not block requests.",
+      "React dashboard to create, list, and inspect links, with per-link stats.",
+      "Docker build runs the test suite first; the runtime image is only produced if the tests pass.",
+    ],
+    tags: ["Bun", "Hono", "TypeScript", "Prisma", "PostgreSQL", "Redis", "React", "Docker"],
+    demo: "",
+    code: "",
+    codeLinks: [
+      { label: "Backend", url: "https://github.com/sachinkmrsin/quikly" },
+      { label: "Frontend", url: "https://github.com/sachinkmrsin/Quikly-frontend" },
+    ],
+    color: "99, 102, 241",
+    colorLight: "rgba(99, 102, 241, .125)",
+  },
+  {
+    id: "soulforge",
+    title: "SoulForge",
+    summary:
+      "Habit and goal tracker framed as a dark-fantasy RPG, with quests, streak-based rituals, and loot.",
+    featured: true,
+    image: soulforge,
+    video: "",
+    description: [
+      "Quests (goals) and rituals (habits) with XP rewards set by priority, daily check-ins, and weekly streak bonuses.",
+      "Level-ups grant max HP, stat gains, and gold. Loot drops roll with rarity odds as streaks grow.",
+      "Hall of Champions leaderboard of the top 50 players, and a calendar heatmap of daily activity.",
+      "Admin panel for users, boss and skill definitions, and platform stats.",
+      "All game formulas (XP curve, loot odds, boss damage) live in one server module; the client renders the results.",
+      "Pnpm monorepo with Docker Compose, a hand-written OpenAPI 3.1 contract, and generated React Query hooks and Zod schemas.",
+    ],
+    tags: ["React", "Express", "PostgreSQL", "Drizzle ORM", "TanStack Query", "OpenAPI", "Docker"],
+    demo: "",
+    code: "https://github.com/sachinkmrsin/SoulForge",
+    color: "180, 83, 9",
+    colorLight: "rgba(180, 83, 9, .125)",
+  },
+  {
+    id: "gym-ops-dashboard",
+    title: "Gym Ops Dashboard",
+    summary:
+      "Real-time gym operations dashboard with live occupancy, revenue analytics, and anomaly alerts over Socket.io.",
+    featured: false,
+    image: gymOps,
+    video: "",
+    description: [
+      "Live occupancy, check-ins, and revenue for 10 gyms, pushed to the browser over Socket.io with one room per gym.",
+      "Anomaly detector runs every 60 seconds to flag zero check-ins, capacity breaches (with a hysteresis band), and revenue drops.",
+      "PostgreSQL schema built on partial, BRIN, and covering indexes, plus a materialized heatmap refreshed concurrently.",
+      "Six core queries measured at 0.5 ms or less (median, warm cache) on about 264,000 check-ins.",
+      "Bulk-loads historical check-ins with pg-copy-streams; a simulator drives live activity at 1×, 5×, or 10× speed.",
+      "Unit, integration, and Playwright end-to-end tests, with one-command startup via Docker Compose.",
+    ],
+    tags: ["React", "TypeScript", "Node.js", "Express", "Socket.io", "PostgreSQL", "Zustand", "Docker"],
+    demo: "",
+    code: "https://github.com/sachinkmrsin/wtf-assignment",
+    color: "20, 184, 166",
+    colorLight: "rgba(20, 184, 166, .125)",
+  },
   {
     id: "Spolyn",
     title: "Spolyn",
+    summary:
+      "Sports facility management platform with integrated online consulting services for athletes and coaches.",
+    featured: true,
     image: spolyn,
     video: "",
     description: [
@@ -73,6 +172,9 @@ const projectsData = [
   {
     id: "HiginiXCare",
     title: "HiginiXCare",
+    summary:
+      "Full-stack e-commerce platform with custom CMS for pest control and hygiene services.",
+    featured: true,
     image: higinix,
     video: "",
     description: [
